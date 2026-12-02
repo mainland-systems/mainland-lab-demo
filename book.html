@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment | Marigold Skin Clinic — Kasaragod</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-strip">
+    Karandakkad, Kasaragod &nbsp;·&nbsp; <span>Reception Desk: +91 85905 95176</span>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-wrap"><img src="logo.jpg" alt="Marigold Skin Clinic Logo" /></div>
+        <div class="brand-text">
+          <strong>Marigold Skin Clinic</strong>
+          <small>Medical &amp; Aesthetic Dermatology</small>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="doctor.html">Doctors &amp; Care</a>
+        <a href="book.html" class="active">Book Visit</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+918590595176" class="btn-outline">Call Desk</a>
+      </div>
+    </div>
+    <nav class="mobile-subnav" aria-label="Mobile Navigation">
+      <a href="index.html">Home</a>
+      <a href="treatments.html">Treatments</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="book.html" class="active">Book Slot</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <div class="petal-ambient" id="ambientPetal" aria-hidden="true"></div>
+      <div style="position:relative;z-index:1;">
+        <div class="eyebrow">Appointment Request</div>
+        <h1>Request Your <em>Clinic Slot</em></h1>
+        <p>Select your treatments, pick a preferred date and session window, and our reception desk will confirm your visit.</p>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;">
+      <div class="book-grid">
+        <div class="form-card">
+          <h3>Patient &amp; Visit Details</h3>
+          <p style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:14px;">
+            Requests log directly to our reception desk for confirmation.
+          </p>
+
+          <div class="selected-summary">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="color:var(--espresso);">Selected Services</strong>
+              <a href="treatments.html" style="font-size:0.76rem;color:var(--amber);font-weight:700;">+ Edit Services</a>
+            </div>
+            <div id="selectedChips"></div>
+          </div>
+
+          <div class="triage-strip">
+            <span class="triage-label">Quick Visit Context (Optional — helps doctor prepare)</span>
+            <div class="triage-chips" id="triageChips">
+              <button type="button" class="triage-chip" data-tag="Acne / Marks">Acne / Marks</button>
+              <button type="button" class="triage-chip" data-tag="Pigmentation / Tan">Pigmentation / Tan</button>
+              <button type="button" class="triage-chip" data-tag="Hair Fall / Scalp">Hair Fall / Scalp</button>
+              <button type="button" class="triage-chip" data-tag="Bridal / Event Prep">Bridal / Event Prep</button>
+              <button type="button" class="triage-chip" data-tag="Sensitive Skin">Sensitive Skin</button>
+            </div>
+          </div>
+
+          <form id="bookingForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patientName">Patient Full Name *</label>
+                <input type="text" id="patientName" required placeholder="e.g., Ayesha K." />
+              </div>
+              <div class="form-group">
+                <label for="patientPhone">Mobile / WhatsApp Number *</label>
+                <input type="tel" id="patientPhone" required placeholder="e.g., 98470 XXXXX" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="visitDate">Preferred Date *</label>
+                <input type="date" id="visitDate" required />
+              </div>
+              <div class="form-group">
+                <label for="visitSlot">Preferred Time Window *</label>
+                <select id="visitSlot" required>
+                  <option value="Morning (9:00 AM – 12:30 PM)">Morning (9:00 AM – 12:30 PM)</option>
+                  <option value="Afternoon (12:30 PM – 3:30 PM)">Afternoon (12:30 PM – 3:30 PM)</option>
+                  <option value="Evening (3:30 PM – 6:00 PM)">Evening (3:30 PM – 6:00 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="visitType">Consultation Preference</label>
+              <select id="visitType">
+                <option value="First-Time Consultation">First-Time Consultation</option>
+                <option value="Follow-Up Visit">Follow-Up Visit</option>
+                <option value="Scheduled Procedure / Session">Scheduled Procedure / Session</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="patientNotes">Additional Notes or Preferred Doctor (Optional)</label>
+              <textarea id="patientNotes" rows="3" placeholder="Briefly share any ongoing creams/tablets or preferred doctor..."></textarea>
+            </div>
+
+            <div class="form-error" id="formError" role="alert"></div>
+
+            <button type="submit" class="btn-primary" id="submitBtn" style="width:100%;padding:12px;">
+              Submit Appointment Request
+            </button>
+          </form>
+
+          <div class="confirm-box" id="confirmBox">
+            <strong style="color:var(--espresso);display:block;margin-bottom:4px;">✓ Appointment Request Logged</strong>
+            <p style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:8px;">
+              Reference ID: <span class="ref-code" id="confirmRef"></span>
+            </p>
+            <p style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:12px;" id="confirmSummaryText"></p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="button" class="btn-outline" id="copySummaryBtn" style="padding:7px 12px;font-size:0.78rem;">
+                Copy Booking Summary
+              </button>
+              <a href="tel:+918590595176" style="font-size:0.8rem;font-weight:700;color:var(--espresso);text-decoration:underline;">
+                Call Desk: +91 85905 95176
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="clinic-card">
+          <div class="clinic-card-header">
+            <div>
+              <strong style="font-size:0.95rem;color:var(--espresso);">Visit Information</strong>
+              <div style="font-size:0.76rem;color:var(--ink-soft);">Ashwini Nagar, Karandakkad</div>
+            </div>
+            <span class="status-pill"><span class="status-dot"></span> Open Today</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Mon – Sat</span>
+            <span class="info-val">9:00 AM – 6:00 PM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Sunday</span>
+            <span class="info-val">9:00 AM – 5:00 PM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Landmark</span>
+            <span class="info-val">Mallya City Hospital Street</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Direct Phone</span>
+            <span class="info-val">+91 85905 95176</span>
+          </div>
+          <div class="card-links">
+            <a href="tel:+918590595176">Call Clinic</a>
+<a href="https://www.google.com/maps/search/?api=1&query=Marigold+Skin+Clinic+Ashwini+Nagar+Karandakkad+Kasaragod" target="_blank" rel="noopener">Directions</a>          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--espresso);">Marigold Skin Clinic</strong><br>
+        Ashwini Nagar, Karandakkad, Kasaragod – 671121
+        <div class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="treatments.html">Treatments</a>
+          <a href="doctor.html">Doctors &amp; Care</a>
+          <a href="privacy.html">Patient Privacy</a>
+        </div>
+      </div>
+      <div>Phone: <a href="tel:+918590595176" style="text-decoration:underline;">+91 85905 95176</a></div>
+    </div>
+  </footer>
+
+  <script src="clinic-app.js"></script>
+  <script>
+    initScrollPetal();
+
+    const dateInput = document.getElementById('visitDate');
+    const todayIso = new Date().toISOString().split('T')[0];
+    dateInput.min = todayIso;
+    dateInput.value = todayIso;
+
+    function renderSelectedChips() {
+      const box = document.getElementById('selectedChips');
+      const chosen = TREATMENTS.filter(t => selectedIds.has(t.id));
+      if (!chosen.length) {
+        box.innerHTML = '<span style="color:var(--ink-soft);">General Skin & Hair Consultation (Default)</span>';
+        return;
+      }
+      box.innerHTML = chosen.map(c => `<span class="selected-chip">✓ ${c.name}</span>`).join('');
+    }
+    renderSelectedChips();
+
+    const activeTriageTags = new Set();
+    document.getElementById('triageChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('.triage-chip');
+      if (!chip) return;
+      const tag = chip.getAttribute('data-tag');
+      if (activeTriageTags.has(tag)) {
+        activeTriageTags.delete(tag);
+        chip.classList.remove('active');
+      } else {
+        activeTriageTags.add(tag);
+        chip.classList.add('active');
+      }
+    });
+
+    let lastSummaryClipboard = '';
+    const formError = document.getElementById('formError');
+
+    function showFormError(msg) {
+      formError.textContent = msg;
+      formError.classList.add('show');
+    }
+
+    function clearFormError() {
+      formError.textContent = '';
+      formError.classList.remove('show');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearFormError();
+
+      const patientName = document.getElementById('patientName').value.trim();
+      const rawPhone = document.getElementById('patientPhone').value.trim();
+      const digitsOnly = rawPhone.replace(/\D/g, '');
+      const visitDate = document.getElementById('visitDate').value;
+      const visitSlot = document.getElementById('visitSlot').value;
+
+      if (patientName.length < 2) {
+        showFormError('Please enter the patient full name.');
+        return;
+      }
+      if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+        showFormError('Please enter a valid 10-digit mobile or WhatsApp number.');
+        return;
+      }
+      if (!visitDate || visitDate < todayIso) {
+        showFormError('Please select today or a future preferred visit date.');
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending to Reception Desk...';
+
+      const chosen = TREATMENTS.filter(t => selectedIds.has(t.id));
+      const serviceNames = chosen.length
+        ? chosen.map(c => c.name).join(', ')
+        : 'General Skin & Hair Consultation';
+
+      const rawNotes = document.getElementById('patientNotes').value.trim();
+      const tagsPrefix = activeTriageTags.size ? `[${Array.from(activeTriageTags).join(', ')}] ` : '';
+      const combinedNotes = (tagsPrefix + rawNotes).trim();
+
+      const ref = 'MSC-' + Math.floor(100000 + Math.random() * 900000);
+
+      const payload = {
+        ref: sanitizeSheetCell(ref),
+        name: sanitizeSheetCell(patientName),
+        phone: sanitizeSheetCell(rawPhone),
+        services: sanitizeSheetCell(serviceNames),
+        date: sanitizeSheetCell(visitDate),
+        slot: sanitizeSheetCell(visitSlot),
+        visitType: sanitizeSheetCell(document.getElementById('visitType').value),
+        notes: sanitizeSheetCell(combinedNotes)
+      };
+
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        lastSummaryClipboard = `Marigold Skin Clinic — Booking Request (${ref})\nPatient: ${patientName}\nServices: ${serviceNames}\nDate & Window: ${visitDate} · ${visitSlot}`;
+        document.getElementById('confirmRef').textContent = ref;
+        document.getElementById('confirmSummaryText').textContent = `${serviceNames} · ${visitDate} (${visitSlot}). Our desk at Karandakkad will confirm your exact slot shortly.`;
+        document.getElementById('confirmBox').classList.add('show');
+        btn.textContent = 'Request Sent ✓';
+      } catch (err) {
+        showFormError('Could not reach reception server right now. Please call +91 85905 95176 directly.');
+        btn.disabled = false;
+        btn.textContent = 'Submit Appointment Request';
+      }
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', async () => {
+      if (!lastSummaryClipboard) return;
+      try {
+        await navigator.clipboard.writeText(lastSummaryClipboard);
+        const copyBtn = document.getElementById('copySummaryBtn');
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyBtn.textContent = 'Copy Booking Summary'; }, 2000);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

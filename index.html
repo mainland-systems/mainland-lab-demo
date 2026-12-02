@@ -3,919 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Malabar Diagnostics — Kasaragod</title>
-  <style>
-    :root {
-      --paper: #f6f5f0;
-      --surface: #ffffff;
-      --ink: #111315;
-      --muted: #575d66;
-      --line: #dcdad2;
-      --line-strong: #111315;
-      --accent: #14532d;
-      --accent-soft: #eef5f0;
-      --radius: 3px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background:
-        linear-gradient(rgba(246, 245, 240, 0.92), rgba(246, 245, 240, 0.92)),
-        url("bg.jpg") center / cover fixed no-repeat;
-      color: var(--ink);
-      line-height: 1.48;
-      padding-bottom: 96px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Top utility strip */
-    .strip {
-      border-bottom: 1px solid var(--line);
-      background: rgba(246, 245, 240, 0.95);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .strip-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 0;
-    }
-
-    .strip a {
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 1px;
-    }
-
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border: 1px solid var(--line-strong);
-      background: var(--ink);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      display: grid;
-      place-items: center;
-      border-radius: var(--radius);
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover {
-      border-color: var(--line-strong);
-    }
-
-    .btn-dark {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    /* Editorial Intro Block */
-    .intro {
-      padding: 24px 0 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: 26px;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .intro-copy {
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 54ch;
-      margin-bottom: 16px;
-    }
-
-    .intro-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12px;
-      color: var(--muted);
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
-    }
-
-    /* Prescription Strip */
-    .rx-box {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .rx-box strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .rx-box span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Search & Filter */
-    .catalog-head {
-      padding: 20px 0 12px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 11px 12px;
-      font-size: 14px;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--line-strong);
-    }
-
-    .cats {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 10px 0 4px;
-      scrollbar-width: none;
-    }
-
-    .cats::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-btn {
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .cat-btn.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .list-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 8px 0 10px;
-    }
-
-    /* Test List */
-    .test-list {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-
-    .test-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .test-row:last-child {
-      border-bottom: none;
-    }
-
-    .test-title-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-
-    .test-name {
-      font-size: 14px;
-      font-weight: 650;
-      color: var(--ink);
-    }
-
-    .fasting-tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 1px 6px;
-      border-radius: 2px;
-    }
-
-    .test-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .test-tat {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .test-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .test-price {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .add-btn {
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: var(--radius);
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .add-btn.selected {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    /* Bottom Booking Bar */
-    .dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--line-strong);
-      padding: 10px 16px;
-      z-index: 30;
-    }
-
-    .dock-inner {
-      max-width: 680px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .dock-count {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .dock-total {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* Modal */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 19, 21, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      padding: 18px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
-    }
-
-    .modal-head h2 {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .close-btn {
-      background: none;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      width: 28px;
-      height: 28px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .selected-box {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-    }
-
-    .selected-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-    }
-
-    .selected-sum {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      border-top: 1px solid var(--line);
-      margin-top: 6px;
-      padding-top: 6px;
-    }
-
-    .field {
-      margin-bottom: 11px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 9px 10px;
-      font-size: 13px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .mode-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .mode-btn {
-      padding: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      border-color: var(--line-strong);
-      background: var(--ink);
-      color: #ffffff;
-    }
-
-    @media (max-width: 520px) {
-      h1 {
-        font-size: 22px;
-      }
-
-      .strip-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-      }
-
-      .header-actions .btn-call-label {
-        display: none;
-      }
-    }
-  </style>
+  <title>Marigold Skin Clinic | House of Dermatology — Kasaragod</title>
+  <meta name="description" content="Medical dermatology, chemical peels, laser hair reduction, HydraFacial, and PRP therapy led by Dr. Surya & Dr. Sonakshi Mago at Karandakkad, Kasaragod." />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="strip">
-    <div class="wrap strip-inner">
-      <span>Home collection &amp; lab hours: 6:30 AM – 7:30 PM</span>
-      <a href="#tests">Test directory</a>
-    </div>
+  <div class="top-strip">
+    Karandakkad, Kasaragod &nbsp;·&nbsp; <span>Open Mon–Sat 9:00 AM – 6:00 PM &amp; Sun 9:00 AM – 5:00 PM</span>
   </div>
 
   <header>
-    <div class="wrap header-inner">
-      <div class="brand">
-        <div class="brand-mark">MD</div>
-        <div style="min-width:0;">
-          <div class="brand-name">Malabar Diagnostics</div>
-          <div class="brand-sub">Vidyanagar, Kasaragod</div>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-wrap">
+          <img src="logo.jpg" alt="Marigold Skin Clinic Logo" />
         </div>
-      </div>
-      <div class="header-actions">
-        <a id="callLink" href="tel:+919876543210" class="btn">Call<span class="btn-call-label"> Lab</span></a>
-        <button id="headerWaBtn" type="button" class="btn btn-accent">WhatsApp</button>
+        <div class="brand-text">
+          <strong>Marigold Skin Clinic</strong>
+          <small>House of Dermatology · Kasaragod</small>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="doctor.html">Doctors &amp; Care</a>
+        <a href="book.html">Book Visit</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+918590595176" class="btn-outline hide-mobile">Call Desk</a>
+        <a href="book.html" class="btn-primary">Book Appointment</a>
       </div>
     </div>
+    <nav class="mobile-subnav" aria-label="Mobile Navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="treatments.html">Treatments</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="book.html">Book Slot</a>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <section class="intro">
-      <div class="eyebrow">Kasaragod Diagnostic &amp; Home Collection</div>
-      <h1>Blood tests &amp; health panels, booked straight on WhatsApp.</h1>
-      <p class="intro-copy">
-        Pick your tests below, choose morning home sample collection or a Vidyanagar lab visit, and send a ready-formatted booking request in seconds.
-      </p>
-      <div class="intro-cta">
-        <a href="#tests" class="btn btn-dark">Browse tests</a>
-        <button id="rxBtn" type="button" class="btn">Send prescription</button>
-      </div>
-      <div class="meta-row">
-        <span>Same-day digital reports</span>
-        <span>Free home pickup above ₹600</span>
-        <span>Upfront test rates</span>
+  <main class="container">
+    <section class="hero">
+      <div class="petal-ambient" id="ambientPetal" aria-hidden="true"></div>
+
+      <div class="hero-search-bar" role="search">
+        <span class="hero-search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          id="homeTopSearch"
+          placeholder="Search treatments, acne, chemical peel, laser hair, PRP..."
+          aria-label="Search clinic treatments"
+        />
+        <button type="button" class="clear-search-btn" id="clearTopSearch" style="display:none;">Clear</button>
+        <a href="treatments.html" class="btn-primary" style="padding:7px 14px;font-size:0.78rem;">Browse All</a>
       </div>
 
-      <div class="rx-box">
+      <div class="hero-grid">
         <div>
-          <strong>Have a doctor’s prescription?</strong>
-          <span>Share a clear photo on WhatsApp for exact test matching and slot confirmation.</span>
+          <div class="eyebrow">Ashwini Nagar · Karandakkad, Kasaragod</div>
+          <h1>Evidence-led <em>skin, hair &amp; laser</em> care tailored to your skin.</h1>
+          <p class="hero-lead">
+            Led by Dr. Surya and Dr. Sonakshi Mago, Marigold Skin Clinic (House of Dermatology) pairs thorough clinical skin diagnosis with aesthetic procedures—from acne and pigmentation care to peels, HydraFacial, PRP, and laser hair reduction.
+          </p>
+
+          <div class="quick-nav-strip">
+            <a href="#featuredServices" class="quick-chip">1. Core Treatments</a>
+            <a href="#clinicDoctors" class="quick-chip">2. Meet Our Doctors</a>
+            <a href="#clinicTimings" class="quick-chip">3. Timings &amp; Map</a>
+            <a href="book.html" class="quick-chip">4. Request a Slot →</a>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="book.html" class="btn-primary">Schedule Consultation</a>
+            <a href="treatments.html" class="btn-outline">Full Treatment Menu (8)</a>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item"><strong>Medical &amp; Aesthetic</strong> Dermatology</div>
+            <div class="trust-item"><strong>Dr. Surya &amp; Dr. Sonakshi Mago</strong></div>
+            <div class="trust-item"><strong>Sunday</strong> Consultations Open</div>
+          </div>
         </div>
-        <button id="rxCardBtn" type="button" class="btn btn-accent" style="flex-shrink:0;">Share photo</button>
-      </div>
-    </section>
 
-    <section id="tests" class="catalog-head">
-      <input
-        id="searchInput"
-        class="search-input"
-        type="search"
-        placeholder="Search tests by name or keyword (e.g., CBC, Thyroid, HbA1c, Vitamin D)"
-        autocomplete="off"
-      />
-      <div id="categoryBar" class="cats"></div>
-      <div class="list-meta">
-        <span id="resultCount">Showing tests</span>
-        <span>Select items to build booking</span>
-      </div>
-    </section>
-
-    <section id="testList" class="test-list"></section>
-  </main>
-
-  <div class="dock">
-    <div class="dock-inner">
-      <div>
-        <div id="dockCount" class="dock-count">0 tests selected</div>
-        <div id="dockTotal" class="dock-total">₹0</div>
-      </div>
-      <button id="openBookingBtn" type="button" class="btn btn-accent" style="padding:10px 16px;">
-        Continue on WhatsApp
-      </button>
-    </div>
-  </div>
-
-  <div id="bookingModal" class="backdrop" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>Confirm booking details</h2>
-        <button id="closeModalBtn" type="button" class="close-btn" aria-label="Close">×</button>
-      </div>
-
-      <div id="selectedSummary" class="selected-box"></div>
-
-      <div class="mode-toggle">
-        <button id="modeHome" type="button" class="mode-btn active">Home Collection</button>
-        <button id="modeLab" type="button" class="mode-btn">Lab Visit</button>
-      </div>
-
-      <form id="bookingForm">
-        <div class="field">
-          <label for="patientName">Patient name</label>
-          <input id="patientName" type="text" required placeholder="e.g., Muhammed Rishad" />
-        </div>
-        <div class="field">
-          <label for="patientPhone">Mobile number</label>
-          <input id="patientPhone" type="tel" required placeholder="e.g., 9876543210" />
-        </div>
-        <div id="addressField" class="field">
-          <label for="patientArea">Locality / landmark in Kasaragod</label>
-          <input id="patientArea" type="text" placeholder="e.g., Vidyanagar, Thalangara, Kanhangad" />
-        </div>
-        <div class="field">
-          <label for="preferredSlot">Preferred time window</label>
-          <select id="preferredSlot">
-            <option value="Morning (6:30 AM – 8:30 AM)">Morning (6:30 AM – 8:30 AM)</option>
-            <option value="Mid-Morning (8:30 AM – 10:30 AM)">Mid-Morning (8:30 AM – 10:30 AM)</option>
-            <option value="Afternoon (2:00 PM – 4:30 PM)">Afternoon (2:00 PM – 4:30 PM)</option>
-            <option value="Evening (4:30 PM – 7:00 PM)">Evening (4:30 PM – 7:00 PM)</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-accent" style="width:100%;padding:11px;">
-          Open WhatsApp with booking summary
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const CONFIG = {
-      labName: "Malabar Diagnostics",
-      location: "Vidyanagar, Kasaragod",
-      whatsappNumber: "919876543210",
-      phoneDisplay: "+91 98765 43210",
-      freeHomePickupAbove: 600,
-      homePickupFee: 60
-    };
-
-    const TESTS = [
-      { id: 1, name: "Complete Blood Count (CBC)", category: "Routine", price: 300, tat: "Same day (4 hrs)", fasting: false, desc: "Hemoglobin, RBC, WBC count, platelets, and red cell indices." },
-      { id: 2, name: "Fasting Blood Sugar (FBS)", category: "Diabetes", price: 100, tat: "Same day (2 hrs)", fasting: true, desc: "Blood glucose after 8–10 hours of overnight fasting." },
-      { id: 3, name: "HbA1c (3-Month Average)", category: "Diabetes", price: 450, tat: "Same day", fasting: false, desc: "Average blood sugar control over the past 2 to 3 months." },
-      { id: 4, name: "Thyroid Profile (T3, T4, TSH)", category: "Thyroid", price: 500, tat: "Same day", fasting: false, desc: "Triiodothyronine, thyroxine, and thyroid-stimulating hormone." },
-      { id: 5, name: "Lipid Profile", category: "Organ Health", price: 550, tat: "Same day", fasting: true, desc: "Total cholesterol, HDL, LDL, VLDL, and triglycerides." },
-      { id: 6, name: "Liver Function Test (LFT)", category: "Organ Health", price: 600, tat: "Same day", fasting: false, desc: "Bilirubin, SGOT, SGPT, alkaline phosphatase, and proteins." },
-      { id: 7, name: "Kidney Function Test (KFT)", category: "Organ Health", price: 550, tat: "Same day", fasting: false, desc: "Serum creatinine, blood urea, uric acid, and electrolytes." },
-      { id: 8, name: "Vitamin D (25-OH)", category: "Vitamins", price: 950, tat: "24 hours", fasting: false, desc: "Measures 25-hydroxy vitamin D for bone and muscle support." },
-      { id: 9, name: "Vitamin B12", category: "Vitamins", price: 750, tat: "24 hours", fasting: false, desc: "Checks cobalamin levels for nerve health and energy." },
-      { id: 10, name: "Iron Studies Panel", category: "Routine", price: 850, tat: "Same day", fasting: false, desc: "Serum iron, ferritin, TIBC, and transferrin saturation." },
-      { id: 11, name: "Urine Routine & Microscopy", category: "Routine", price: 150, tat: "Same day (2 hrs)", fasting: false, desc: "Physical, chemical, and microscopic urine examination." },
-      { id: 12, name: "Full Body Health Checkup", category: "Packages", price: 1890, tat: "Same day", fasting: true, desc: "CBC, FBS, HbA1c, Lipid Profile, LFT, KFT, and TSH together." }
-    ];
-
-    const CATEGORIES = ["All", "Packages", "Routine", "Diabetes", "Thyroid", "Organ Health", "Vitamins"];
-
-    let activeCategory = "All";
-    let searchQuery = "";
-    let selectedIds = new Set([1, 4]);
-    let collectionMode = "Home Collection";
-
-    const callLink = document.getElementById("callLink");
-    const categoryBar = document.getElementById("categoryBar");
-    const testList = document.getElementById("testList");
-    const searchInput = document.getElementById("searchInput");
-    const resultCount = document.getElementById("resultCount");
-    const dockCount = document.getElementById("dockCount");
-    const dockTotal = document.getElementById("dockTotal");
-    const bookingModal = document.getElementById("bookingModal");
-    const selectedSummary = document.getElementById("selectedSummary");
-    const modeHome = document.getElementById("modeHome");
-    const modeLab = document.getElementById("modeLab");
-    const addressField = document.getElementById("addressField");
-    const bookingForm = document.getElementById("bookingForm");
-
-    callLink.href = `tel:+${CONFIG.whatsappNumber}`;
-
-    function getSelectedTests() {
-      return TESTS.filter((t) => selectedIds.has(t.id));
-    }
-
-    function getSubtotal() {
-      return getSelectedTests().reduce((sum, t) => sum + t.price, 0);
-    }
-
-    function getPickupCharge(subtotal) {
-      if (collectionMode !== "Home Collection" || subtotal === 0) return 0;
-      return subtotal >= CONFIG.freeHomePickupAbove ? 0 : CONFIG.homePickupFee;
-    }
-
-    function renderCategories() {
-      categoryBar.innerHTML = CATEGORIES.map((cat) => {
-        const active = cat === activeCategory ? "active" : "";
-        return `<button type="button" class="cat-btn ${active}" data-cat="${cat}">${cat}</button>`;
-      }).join("");
-
-      categoryBar.querySelectorAll(".cat-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderCategories();
-          renderTests();
-        });
-      });
-    }
-
-    function renderTests() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = TESTS.filter((t) => {
-        const matchCat = activeCategory === "All" || t.category === activeCategory;
-        const matchText =
-          !q ||
-          t.name.toLowerCase().includes(q) ||
-          t.desc.toLowerCase().includes(q) ||
-          t.category.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      resultCount.textContent = `Showing ${filtered.length} of ${TESTS.length} tests`;
-
-      if (!filtered.length) {
-        testList.innerHTML = `<div class="test-row"><span class="test-desc">No matching tests found.</span></div>`;
-        return;
-      }
-
-      testList.innerHTML = filtered.map((t) => {
-        const isSelected = selectedIds.has(t.id);
-        return `
-          <div class="test-row">
+        <aside class="clinic-card" id="clinicTimings">
+          <div class="clinic-card-header">
             <div>
-              <div class="test-title-line">
-                <span class="test-name">${t.name}</span>
-                ${t.fasting ? `<span class="fasting-tag">Fasting</span>` : ""}
-              </div>
-              <div class="test-desc">${t.desc}</div>
-              <div class="test-tat">Report: ${t.tat} · ${t.category}</div>
+              <strong style="font-size:0.95rem;color:var(--espresso);">Clinic Desk &amp; Timings</strong>
+              <div style="font-size:0.76rem;color:var(--ink-soft);">Mallya City Hospital Street</div>
             </div>
-            <div class="test-right">
-              <div class="test-price">₹${t.price}</div>
-              <button type="button" class="add-btn ${isSelected ? "selected" : ""}" data-id="${t.id}">
-                ${isSelected ? "Added" : "+ Add"}
-              </button>
+            <span class="status-pill"><span class="status-dot"></span> Accepting Bookings</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Location</span>
+            <span class="info-val">Ashwini Nagar, Karandakkad<br>Kasaragod – 671121</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Mon – Sat</span>
+            <span class="info-val">9:00 AM – 6:00 PM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Sunday</span>
+            <span class="info-val">9:00 AM – 5:00 PM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Reception Desk</span>
+            <span class="info-val">+91 85905 95176</span>
+          </div>
+          <div class="card-links">
+            <a href="tel:+918590595176">Tap to Call</a>
+            <a href="https://maps.app.goo.gl/KeDgh5b7j1pF5ZybA" target="_blank" rel="noopener">Open Google Maps</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="featuredServices">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Clinical &amp; Aesthetic Menu</div>
+          <h2 id="homeCatalogHeading">Core Consultations &amp; Procedures</h2>
+          <div class="result-meta" id="homeResultMeta"></div>
+        </div>
+        <a href="treatments.html" class="btn-outline">Open Full Filterable Menu →</a>
+      </div>
+      <div class="treatment-grid" id="homeFeaturedGrid"></div>
+    </section>
+
+    <section class="section" id="clinicDoctors" style="border-bottom:none;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Clinical Leadership</div>
+          <h2>Consultant Dermatologists</h2>
+        </div>
+        <a href="doctor.html" class="btn-outline">Care Standards &amp; FAQs →</a>
+      </div>
+
+      <div class="doctors-pair-grid">
+        <article class="doc-profile-card">
+          <div>
+            <div class="doc-profile-top">
+              <img src="doctor.jpg" alt="Dr. Surya — Consultant Dermatologist" class="doc-avatar" />
+              <div>
+                <div class="doc-role">Consultant Dermatologist</div>
+                <h3>Dr. Surya</h3>
+              </div>
+            </div>
+            <p>
+              Focuses on clinical diagnosis of acne, pigmentation disorders, hair fall, and tailored multi-session laser and chemical peel protocols.
+            </p>
+          </div>
+          <div class="doc-tags">
+            <span class="doc-tag">Clinical Dermatology</span>
+            <span class="doc-tag">Laser &amp; Peel Protocols</span>
+            <span class="doc-tag">Diagnosis-First Care</span>
+          </div>
+        </article>
+
+        <article class="doc-profile-card">
+          <div>
+            <div class="doc-profile-top">
+              <img src="doctor2.jpg" alt="Dr. Sonakshi Mago — Consultant Dermatologist" class="doc-avatar" />
+              <div>
+                <div class="doc-role">Consultant Dermatologist</div>
+                <h3>Dr. Sonakshi Mago</h3>
+              </div>
+            </div>
+            <p>
+              Specializes in thorough skin and hair evaluations, clear patient-centered treatment explanations, and customized medical and aesthetic dermatology plans.
+            </p>
+          </div>
+          <div class="doc-tags">
+            <span class="doc-tag">Medical &amp; Aesthetic Care</span>
+            <span class="doc-tag">Patient-First Explanations</span>
+            <span class="doc-tag">Tailored Skin Protocols</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;padding-top:10px;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Clinical Standards · Karandakkad</div>
+          <h2>Why Patients Trust Marigold House of Dermatology</h2>
+        </div>
+        <a href="https://maps.app.goo.gl/KeDgh5b7j1pF5ZybA" target="_blank" rel="noopener" class="btn-outline">Read Google Reviews ↗</a>
+      </div>
+
+      <div class="doctors-pair-grid">
+        <article class="doc-profile-card" style="background:var(--surface-warm);border-color:var(--border-strong);">
+          <div>
+            <div class="doc-role" style="margin-bottom:8px;">Ethical &amp; Factual Care</div>
+            <h3 style="margin-bottom:10px;">Transparent Dermatology</h3>
+            <p>
+              All procedures, expected session counts, and recovery windows are explained clearly during consultation—with zero exaggerated claims and strict adherence to medical ethics.
+            </p>
+          </div>
+          <div style="font-size:0.78rem;color:var(--ink-soft);font-weight:600;">
+            Marigold House of Dermatology · Karandakkad, Kasaragod
+          </div>
+        </article>
+
+        <article class="doc-profile-card">
+          <div>
+            <div class="doc-role" style="margin-bottom:8px;">What Every Visit Includes</div>
+            <div class="info-row">
+              <span class="info-label">1. Diagnosis First</span>
+              <span class="info-val">Root-cause skin &amp; scalp exam</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">2. Clear Timelines</span>
+              <span class="info-val">Honest session &amp; recovery guide</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">3. Sterile Standards</span>
+              <span class="info-val">Medical-grade lasers &amp; peels</span>
             </div>
           </div>
-        `;
-      }).join("");
+          <div style="margin-top:14px;">
+            <a href="book.html" style="font-size:0.82rem;font-weight:700;color:var(--amber);">Request a Consultation Slot →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
-      testList.querySelectorAll(".add-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.id);
-          if (selectedIds.has(id)) {
-            selectedIds.delete(id);
-          } else {
-            selectedIds.add(id);
-          }
-          renderTests();
-          updateDock();
-        });
-      });
-    }
+  <footer class="container">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--espresso);">Marigold Skin Clinic — House of Dermatology</strong><br>
+        Mallya City Hospital Street, Ashwini Nagar, Karandakkad, Kasaragod – 671121
+        <div class="footer-nav">
+          <a href="treatments.html">Treatments</a>
+          <a href="doctor.html">Doctors &amp; FAQs</a>
+          <a href="book.html">Book Appointment</a>
+          <a href="privacy.html">Patient Privacy</a>
+        </div>
+      </div>
+      <div>
+        Phone: <a href="tel:+918590595176" style="text-decoration:underline;">+91 85905 95176</a><br>
+        Web System &amp; Architecture by <strong>Mainland Systems</strong>
+      </div>
+    </div>
+  </footer>
 
-    function updateDock() {
-      const items = getSelectedTests();
-      const subtotal = getSubtotal();
-      dockCount.textContent = `${items.length} ${items.length === 1 ? "test" : "tests"} selected`;
-      dockTotal.textContent = `₹${subtotal}`;
-    }
+  <div class="sticky-bar hidden" id="stickyBar">
+    <div class="sticky-info">
+      <strong id="stickyCount">1 Service Selected</strong>
+      <span id="stickyNames">General Skin &amp; Hair Consultation</span>
+    </div>
+    <a href="book.html" class="btn-marigold">Request Slot →</a>
+  </div>
 
-    function setCollectionMode(mode) {
-      collectionMode = mode;
-      modeHome.classList.toggle("active", mode === "Home Collection");
-      modeLab.classList.toggle("active", mode === "Lab Visit");
-      addressField.style.display = mode === "Home Collection" ? "block" : "none";
-      renderModalSummary();
-    }
+  <script src="clinic-app.js"></script>
+  <script>
+    initScrollPetal();
+    renderCatalog({ limit: 3, containerId: 'homeFeaturedGrid', countId: 'homeResultMeta' });
+    updateStickyBar();
 
-    function renderModalSummary() {
-      const items = getSelectedTests();
-      const subtotal = getSubtotal();
-      const pickup = getPickupCharge(subtotal);
-      const total = subtotal + pickup;
+    const homeTopSearch = document.getElementById('homeTopSearch');
+    const clearTopSearch = document.getElementById('clearTopSearch');
+    const homeHeading = document.getElementById('homeCatalogHeading');
 
-      if (!items.length) {
-        selectedSummary.innerHTML = `<div>No tests selected yet. You can still send a general inquiry on WhatsApp.</div>`;
-        return;
+    function syncHomeSearch() {
+      const q = homeTopSearch.value;
+      clearTopSearch.style.display = q.trim() ? 'inline-flex' : 'none';
+      if (q.trim()) {
+        homeHeading.textContent = `Matching Services for "${q.trim()}"`;
+        renderCatalog({ limit: null, query: q, containerId: 'homeFeaturedGrid', countId: 'homeResultMeta' });
+      } else {
+        homeHeading.textContent = 'Core Consultations & Procedures';
+        renderCatalog({ limit: 3, query: '', containerId: 'homeFeaturedGrid', countId: 'homeResultMeta' });
       }
-
-      const rows = items.map((i) => `<div class="selected-item"><span>${i.name}</span><span>₹${i.price}</span></div>`).join("");
-      const pickupRow =
-        collectionMode === "Home Collection"
-          ? `<div class="selected-item"><span>Home collection</span><span>${pickup === 0 ? "Free" : `₹${pickup}`}</span></div>`
-          : "";
-
-      selectedSummary.innerHTML = `
-        ${rows}
-        ${pickupRow}
-        <div class="selected-sum"><span>Estimated total</span><span>₹${total}</span></div>
-      `;
     }
 
-    function openModal() {
-      renderModalSummary();
-      bookingModal.classList.add("open");
-      bookingModal.setAttribute("aria-hidden", "false");
-    }
-
-    function closeModal() {
-      bookingModal.classList.remove("open");
-      bookingModal.setAttribute("aria-hidden", "true");
-    }
-
-    function openWhatsApp(text) {
-      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    document.getElementById("openBookingBtn").addEventListener("click", openModal);
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-    bookingModal.addEventListener("click", (e) => {
-      if (e.target === bookingModal) closeModal();
+    homeTopSearch.addEventListener('input', syncHomeSearch);
+    clearTopSearch.addEventListener('click', () => {
+      homeTopSearch.value = '';
+      syncHomeSearch();
+      homeTopSearch.focus();
     });
-
-    modeHome.addEventListener("click", () => setCollectionMode("Home Collection"));
-    modeLab.addEventListener("click", () => setCollectionMode("Lab Visit"));
-
-    document.getElementById("headerWaBtn").addEventListener("click", () => {
-      openWhatsApp(`Hello ${CONFIG.labName} (${CONFIG.location}), I would like to inquire about a diagnostic booking.`);
-    });
-
-    const sendRx = () => {
-      openWhatsApp(`Hello ${CONFIG.labName} (${CONFIG.location}), I have a doctor's prescription and would like to share a photo for test quote and slot booking.`);
-    };
-    document.getElementById("rxBtn").addEventListener("click", sendRx);
-    document.getElementById("rxCardBtn").addEventListener("click", sendRx);
-
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderTests();
-    });
-
-    bookingForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("patientName").value.trim();
-      const phone = document.getElementById("patientPhone").value.trim();
-      const area = document.getElementById("patientArea").value.trim();
-      const slot = document.getElementById("preferredSlot").value;
-      const items = getSelectedTests();
-      const subtotal = getSubtotal();
-      const pickup = getPickupCharge(subtotal);
-      const total = subtotal + pickup;
-
-      const testLines = items.length
-        ? items.map((t) => `- ${t.name} (₹${t.price})`).join("\n")
-        : "- General inquiry / prescription check";
-
-      const lines = [
-        `Booking Request — ${CONFIG.labName} (${CONFIG.location})`,
-        `Patient: ${name}`,
-        `Phone: ${phone}`,
-        `Type: ${collectionMode}`,
-        collectionMode === "Home Collection" && area ? `Area: ${area}` : null,
-        `Preferred Slot: ${slot}`,
-        `Tests:`,
-        testLines,
-        `Estimated Total: ₹${total}`
-      ].filter(Boolean);
-
-      openWhatsApp(lines.join("\n"));
-      closeModal();
-    });
-
-    renderCategories();
-    renderTests();
-    updateDock();
   </script>
 </body>
 </html>
